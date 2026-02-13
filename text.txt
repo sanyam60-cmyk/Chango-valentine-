@@ -1,0 +1,144 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+    <title>Chango 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 40px;
+            color: white;
+            font-size: 40px;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 22px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff0055;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #ff0055;
+            margin-left: 20px;
+            position: absolute;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 24px;
+            animation: float 6s linear infinite;
+            color: white;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Chango 💕<br>Will You Be My Valentine? 😍</h1>
+
+<img src="chango.jpg" alt="Our Cute Photo">
+
+<div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+</div>
+
+<div id="message"></div>
+
+<!-- Romantic Background Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let yesSize = 22;
+
+    function sayYes() {
+        document.body.innerHTML = `
+            <h1 style="margin-top:150px; color:white;">
+                YAYYYYY CHANGO 😭💖<br>
+                I Promise To Annoy You Forever 😌<br>
+                Happy Valentine's Day 💕
+            </h1>
+        `;
+    }
+
+    function moveNo() {
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const message = document.getElementById("message");
+
+        yesSize += 8;
+        yesBtn.style.fontSize = yesSize + "px";
+
+        noBtn.style.top = Math.random() * 80 + "%";
+        noBtn.style.left = Math.random() * 80 + "%";
+
+        const funnyTexts = [
+            "Are you serious? 😳",
+            "Think again sweetheart 😜",
+            "Nice try 😂",
+            "You can't escape destiny 💘",
+            "Wrong button baby 😏"
+        ];
+
+        message.innerText = funnyTexts[Math.floor(Math.random() * funnyTexts.length)];
+    }
+
+    // Floating Hearts Generator
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 500);
+</script>
+
+</body>
+</html>
